@@ -5,12 +5,12 @@ Target: `https://mcp.cometchat.com` (subdomain to confirm with DevOps).
 ## Container
 
 ```
-docker build --target runtime -t cometchat-mcp:0.2.1 .
+docker build --target runtime -t cometchat-mcp:0.3.0 .
 docker run --rm -p 3000:3000 \
   -v $(pwd)/data:/app/data \
   -e NODE_ENV=production \
   -e ALLOWED_HOSTS=mcp.cometchat.com \
-  cometchat-mcp:0.2.1
+  cometchat-mcp:0.3.0
 ```
 
 The image bundles `skills/` and the compiled server. Implementation bundles

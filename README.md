@@ -132,7 +132,7 @@ CometChat is a real-time communications platform for adding chat, voice, and vid
 | Field | Value |
 |---|---|
 | Display name | CometChat Docs |
-| Version | 0.2.1 |
+| Version | 0.3.0 |
 | Protocol | MCP `2025-11-25`; earlier protocol versions are negotiated down |
 | Transport | Streamable HTTP (with SSE) |
 | Authentication | None for the docs tools. OAuth 2.1 sign-in with your CometChat account for the account tools, on the same `/mcp` endpoint |
