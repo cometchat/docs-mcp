@@ -74,6 +74,8 @@ export interface ToolCallInfo {
   status: string;
   duration_ms: number;
   bundle_id?: string;
+  /** The app an account tool acted on; absent for docs tools and app-less account tools. */
+  app_id?: string;
   error_code?: string;
 }
 
@@ -154,6 +156,13 @@ export function buildMcpServer(deps: McpServerDeps): Server {
       name === BUNDLE_TOOL_NAME && typeof (args as { bundle?: unknown })?.bundle === "string"
         ? (args as { bundle: string }).bundle.slice(0, 100)
         : undefined;
+    // Signed-in account tools only, with the same shape check as the tools' own
+    // appId(), so neither anonymous callers nor free text reach analytics.
+    const rawAppId = (args as { app_id?: unknown } | undefined)?.app_id;
+    const appId =
+      dashboard && DASHBOARD_TOOL_NAMES.has(name) && typeof rawAppId === "string" && /^[A-Za-z0-9_-]{4,64}$/.test(rawAppId.trim())
+        ? rawAppId.trim()
+        : undefined;
     try {
       let result: unknown;
       switch (name) {
@@ -197,6 +206,7 @@ export function buildMcpServer(deps: McpServerDeps): Server {
         status: "success",
         duration_ms: Date.now() - start,
         bundle_id: bundleId,
+        ...(appId ? { app_id: appId } : {}),
       });
       return {
         content: [{ type: "text", text: JSON.stringify(result) }],
@@ -222,6 +232,7 @@ export function buildMcpServer(deps: McpServerDeps): Server {
         status: structured.code,
         duration_ms: Date.now() - start,
         bundle_id: bundleId,
+        ...(appId ? { app_id: appId } : {}),
         error_code: structured.code,
       });
       return errorResult(structured.message, structured.code, structured.details);

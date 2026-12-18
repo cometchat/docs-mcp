@@ -324,11 +324,28 @@ With `POSTHOG_KEY` + `ANALYTICS_SALT` set, the server emits four events tagged
 accepted the handshake, so rejected requests are not counted as installs; includes `client_name`/`client_version` from
 `clientInfo`, `protocol_version`, `ref`, `is_anthropic_egress`, `ip_hash`),
 `mcp_tool_called` / `mcp_tool_failed` (per call, with `tool`, `status`,
-`duration_ms`, `bundle_id`, `error_code`). `distinct_id` is a salted
+`duration_ms`, `bundle_id`, `error_code`). Signed-in requests (`/mcp/dashboard`,
+or `/mcp` with a token under `DASHBOARD_ON_MCP`) add `email` (the CometChat
+account email from the sign-in, trimmed and lower-cased) to all three events,
+and account tools called with a valid `app_id` add `app_id` to
+`mcp_tool_called` / `mcp_tool_failed`. Anonymous docs traffic has no identity,
+so neither key is present there. `distinct_id` is a salted
 `mcp:`-namespaced fingerprint of the **client IP alone** — `clientInfo` exists
 only in the `initialize` body and cannot be reproduced per request, and hashing
 `client_version` made every client auto-update look like a new install. Person
-profiles are disabled; raw IPs and search-query text are never sent.
+profiles are disabled (break down by the `email` / `app_id` event properties
+instead); raw IPs, search-query text and tokens are never sent.
+
+**Reading `email` / `app_id`.** Count a developer's attempts across **both**
+`mcp_tool_called` and `mcp_tool_failed`, and report developers with at least one
+`mcp_tool_called` (a success) separately. `app_id` is the App ID the caller
+passed, after a shape check only: on `mcp_tool_called` the dashboard API served
+the request for that signed-in account, but on `mcp_tool_failed` it may be an
+app the account does not own or that does not exist (`error_code` says why).
+Attribute an app to a company only after joining it to a verified account/app
+record (e.g. the dashboard's app owner), never from `mcp_tool_failed` alone.
+Validate on staging with a synthetic account and a separate PostHog project,
+not production data.
 
 There is **no `mcp_session_ended`**: with a stateless, multi-replica server no
 single process sees a session end. Session duration and per-session call counts

@@ -224,6 +224,11 @@ export function createApp(deps: AppDeps): Express {
     // configured URL on every request, so this is present throughout.
     const ref = sanitizeRef(req.query.ref);
     const distinctId = fingerprint(ip);
+    // Signed-in requests only: the CometChat account email from the sign-in
+    // (normalised like signInActor), so analytics can tell who uses the
+    // account tools. Anonymous docs traffic has no identity and sends none.
+    const email = dashboard ? asString(req.auth?.extra?.email, 254)?.trim().toLowerCase() : undefined;
+    const identity = email ? { email } : {};
 
     if (isInit) {
       const client: ClientMeta = {
@@ -249,6 +254,7 @@ export function createApp(deps: AppDeps): Express {
           is_anthropic_egress: isAnthropicEgress(ip),
           ip_hash: ipHash(ip),
           session_id: sessionId,
+          ...identity,
         });
       });
     }
@@ -278,7 +284,7 @@ export function createApp(deps: AppDeps): Express {
           capture(
             distinctId,
             info.status === "success" ? "mcp_tool_called" : "mcp_tool_failed",
-            { ref, session_id: sessionId, ...info },
+            { ref, session_id: sessionId, ...identity, ...info },
           );
         },
       },
