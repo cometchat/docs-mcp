@@ -269,9 +269,8 @@ The same server URL is listed in these registries and directories:
 |---|---|
 | Official MCP Registry | [`io.github.cometchat/docs-mcp`](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.cometchat/docs-mcp&version=latest) |
 | GitHub MCP Registry | [`github.com/mcp/cometchat/docs-mcp`](https://github.com/mcp/cometchat/docs-mcp) |
-| Claude connector directory | [`claude.com/marketplace/connectors/cometchat`](https://claude.com/marketplace/connectors/cometchat) |
+| Claude connector directory | [`claude.ai/directory`](https://claude.ai/directory/43a075af-66d8-479b-92e3-b80101d6eacb) (open it signed in to Claude) |
 | Cursor Directory | [`cursor.directory/plugins/cometchat`](https://cursor.directory/plugins/cometchat) |
-| Smithery | [`smithery.ai/servers/cometchat/docs-mcp`](https://smithery.ai/servers/cometchat/docs-mcp) |
 | Glama | [`glama.ai/mcp/servers/cometchat/docs-mcp`](https://glama.ai/mcp/servers/cometchat/docs-mcp) |
 | mcp.so | [`mcp.so/servers/docs-mcp-cometchat`](https://mcp.so/servers/docs-mcp-cometchat) |
 | PulseMCP | [`pulsemcp.com/servers/cometchat-docs`](https://www.pulsemcp.com/servers/cometchat-docs) |
