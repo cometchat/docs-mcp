@@ -282,7 +282,7 @@ The same server URL is listed in these registries and directories:
 
 ## Support
 
-- **Issues / feedback:** open an issue in this repo.
+- **Bugs:** [open a bug report](https://github.com/cometchat/docs-mcp/issues/new?template=bug_report.md) in this repo — except security issues, which go through [`SECURITY.md`](./SECURITY.md) privately, never a public issue.
 - **CometChat support:** [`support@cometchat.com`](mailto:support@cometchat.com).
 - **Live MCP status:** `curl https://mcp.cometchat.com/health` returns `{"status":"ok"}` when healthy.
 
