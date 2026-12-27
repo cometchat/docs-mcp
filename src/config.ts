@@ -15,7 +15,7 @@ const ConfigSchema = z.object({
     .optional()
     .transform((v) => v === "true")
     .pipe(z.boolean())
-    .default("false"),
+    .default(false),
   indexPollIntervalMs: z.coerce.number().int().positive().default(600_000),
   indexWorkDir: z.string().default("./data/generations"),
   indexKeepGenerations: z.coerce.number().int().min(1).max(10).default(2),

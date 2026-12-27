@@ -36,7 +36,7 @@
     "pino": "^9.5.0",
     "posthog-node": "^5.21.2",
     "tsx": "^4.22.4",
-    "zod": "^3.23.8"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.12",

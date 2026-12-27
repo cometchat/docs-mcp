@@ -563,6 +563,10 @@ describe("index refresh configuration", () => {
   it("enables only on the literal string 'true'", () => {
     process.env.INDEX_AUTO_REFRESH = "true";
     expect(loadConfig().indexAutoRefresh).toBe(true);
+    process.env.INDEX_AUTO_REFRESH = "false";
+    expect(loadConfig().indexAutoRefresh).toBe(false);
+    process.env.INDEX_AUTO_REFRESH = "TRUE";
+    expect(loadConfig().indexAutoRefresh).toBe(false);
     process.env.INDEX_AUTO_REFRESH = "yes";
     expect(loadConfig().indexAutoRefresh).toBe(false);
     process.env.INDEX_AUTO_REFRESH = "1";
