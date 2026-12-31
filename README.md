@@ -41,6 +41,7 @@ Ask the agent: *"add a chat tab where users can DM each other"* — it reads Com
 | Agent | How to add |
 |---|---|
 | **Claude.ai / Claude Desktop** | Settings → Connectors → Add custom connector → URL: `https://mcp.cometchat.com/mcp` |
+| **Automatio** | Integrations → MCP → Add by URL → URL: `https://mcp.cometchat.com/mcp`, **No sign-in** for the docs tools |
 | **Cursor** | `Cmd+Shift+P` → Open MCP settings → Add custom MCP → paste config below |
 | **Windsurf** | Plugins (hammer icon) → Manage plugins → View raw config → paste config below |
 | **VS Code (Copilot Agent)** | `Cmd+Shift+P` → MCP: Add MCP Server → URL: `https://mcp.cometchat.com/mcp`, Transport: HTTP |
